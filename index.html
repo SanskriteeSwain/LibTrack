@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIBTRACK | Smart Campus Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="logo">📚 LIBTRACK</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#books">Books</a>
+            <a href="#spaces">Study Spaces</a>
+            <a href="#timings">Timings</a>
+            <a href="#admin">Librarian</a>
+        </nav>
+    </header>
+
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+
+        <p class="tagline">SMART CAMPUS LIBRARY SYSTEM</p>
+
+        <h1>Find Your Space.<br>Focus on Your Future.</h1>
+
+        <p>
+            Your one-stop platform to explore books,
+            check library availability and find your
+            perfect study space.
+        </p>
+
+        <div class="library-status">
+            <h2 id="libraryStatus">Checking status...</h2>
+            <p id="libraryHours">
+                Monday - Saturday | 9:00 AM - 6:00 PM
+            </p>
+        </div>
+
+        <a href="#spaces" class="explore-button">
+            Explore Study Spaces
+        </a>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <h3>Total Book Copies</h3>
+            <p id="totalBooks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Books</h3>
+            <p id="availableBooks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Free Study Seats</h3>
+            <p id="freeSeats">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Books to Restock</h3>
+            <p id="lowStock">0</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOOK AVAILABILITY -->
+    <section id="books" class="section">
+
+        <div class="section-heading">
+            <p class="tagline">DIGITAL BOOK CATALOGUE</p>
+            <h2>Explore Our Books</h2>
+            <p>Find the books you need for your learning journey.</p>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by book title or author..."
+        >
+
+        <div id="bookList" class="book-container"></div>
+
+    </section>
+
+
+    <!-- STUDY SPACE AVAILABILITY -->
+    <section id="spaces" class="section spaces-section">
+
+        <div class="section-heading">
+            <p class="tagline">FIND YOUR PERFECT SPOT</p>
+
+            <h2>Where Would You Like to Study?</h2>
+
+            <p>
+                Whether you prefer studying with friends
+                or enjoying some peaceful alone time,
+                LIBTRACK helps you find your space.
+            </p>
+        </div>
+
+
+        <!-- GROUP STUDY -->
+        <div class="space-heading">
+            <h3>👥 Group Study Spaces</h3>
+            <p>For discussions, teamwork and collaborative learning.</p>
+        </div>
+
+        <div id="groupSpaces" class="space-container"></div>
+
+
+        <!-- INDIVIDUAL STUDY -->
+        <div class="space-heading">
+            <h3>🤫 Individual Quiet Study Spaces</h3>
+            <p>
+                For students who prefer silence,
+                concentration and individual learning.
+            </p>
+        </div>
+
+        <div id="individualSpaces" class="space-container"></div>
+
+        <p class="space-note">
+            *Availability is based on the latest recorded occupancy.
+        </p>
+
+    </section>
+
+
+    <!-- LIBRARY TIMINGS -->
+    <section id="timings" class="section timing-section">
+
+        <div class="section-heading">
+            <p class="tagline">PLAN YOUR VISIT</p>
+            <h2>Library Timings</h2>
+        </div>
+
+        <div class="timing-card">
+            <h3>Regular Working Days</h3>
+            <p>Monday - Saturday</p>
+            <h2>9:00 AM - 6:00 PM</h2>
+        </div>
+
+        <div class="timing-card">
+            <h3>Weekly Holiday</h3>
+            <p>Sunday</p>
+            <h2>Closed</h2>
+        </div>
+
+        <p id="todayStatus"></p>
+
+    </section>
+
+
+    <!-- RESTOCKING ALERTS -->
+    <section class="section">
+
+        <div class="section-heading">
+            <p class="tagline">INVENTORY MANAGEMENT</p>
+            <h2>Restocking Alerts</h2>
+            <p>Books requiring the librarian's attention.</p>
+        </div>
+
+        <div id="restockList"></div>
+
+    </section>
+
+
+    <!-- LIBRARIAN MANAGEMENT -->
+    <section id="admin" class="section admin-section">
+
+        <div class="section-heading">
+            <p class="tagline">ADMINISTRATION</p>
+            <h2>Librarian Management Panel</h2>
+            <p>Manage books and study-space occupancy.</p>
+        </div>
+
+
+        <!-- ADD BOOK FORM -->
+        <div class="admin-card">
+
+            <h3>Add a New Book</h3>
+
+            <form id="bookForm">
+
+                <input
+                    type="text"
+                    id="bookTitle"
+                    placeholder="Book Title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="bookAuthor"
+                    placeholder="Author Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="bookQuantity"
+                    placeholder="Total Copies"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="bookAvailable"
+                    placeholder="Available Copies"
+                    min="0"
+                    required
+                >
+
+                <button type="submit">Add Book</button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </div>
+
+
+        <!-- SPACE MANAGEMENT FORM -->
+        <div class="admin-card">
+
+            <h3>Update Study Space Occupancy</h3>
+
+            <form id="spaceForm">
+
+                <label for="spaceType">Select Study Space</label>
+
+                <select id="spaceType">
+                    <option value="group">Group Study</option>
+                    <option value="individual">Individual Study</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="spaceTotal"
+                    placeholder="Total Seats"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="spaceOccupied"
+                    placeholder="Currently Occupied Seats"
+                    min="0"
+                    required
+                >
+
+                <button type="submit">Update Space Availability</button>
+
+            </form>
+
+            <p id="spaceMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>LIBTRACK</h2>
+
+        <p>Smart Library. Smarter Learning.</p>
+
+        <p>Designed for Students, Faculty and Librarians.</p>
+
+        <p>© 2026 LIBTRACK. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

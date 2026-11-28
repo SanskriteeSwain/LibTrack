@@ -1,0 +1,507 @@
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #253047;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 20px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #91c8ff;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #142b4a,
+        #315e91
+    );
+
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.tagline {
+    color: #6b9dd5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero .tagline {
+    color: #b7d9ff;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero > p:not(.tagline) {
+    font-size: 17px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.library-status {
+    background: white;
+    color: #142b4a;
+    max-width: 360px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.library-status h2 {
+    font-size: 21px;
+}
+
+.library-status p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.explore-button {
+    display: inline-block;
+    background: white;
+    color: #142b4a;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.explore-button:hover {
+    background: #dcecff;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 35px 7%;
+}
+
+.stat-card {
+    background: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    color: #718096;
+    font-size: 14px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    color: #24588e;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   COMMON SECTIONS
+========================= */
+
+.section {
+    background: white;
+    margin: 30px 7%;
+    padding: 35px;
+    border-radius: 13px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #142b4a;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-heading > p:last-child {
+    color: #718096;
+}
+
+
+/* =========================
+   BOOK SEARCH
+========================= */
+
+#searchInput {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #3979bb;
+}
+
+
+/* =========================
+   BOOK CARDS
+========================= */
+
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+
+    gap: 18px;
+}
+
+.book-card {
+    background: #f7f9fc;
+    border: 1px solid #e1e8f0;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.book-card h3 {
+    color: #24588e;
+    margin-bottom: 10px;
+}
+
+.book-card p {
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.available {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: #d43c3c;
+    font-weight: bold;
+}
+
+.low-stock {
+    color: #c27a16;
+    font-weight: bold;
+}
+
+
+/* =========================
+   STUDY SPACE SECTION
+========================= */
+
+.spaces-section {
+    background: #eef4fb;
+}
+
+.space-heading {
+    margin: 35px 0 18px;
+}
+
+.space-heading h3 {
+    font-size: 21px;
+    color: #142b4a;
+}
+
+.space-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.space-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+
+    gap: 20px;
+}
+
+.space-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dce5f0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.space-card h3 {
+    color: #24588e;
+    margin-bottom: 10px;
+}
+
+.space-card p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.seat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #16834a;
+    margin: 12px 0;
+}
+
+.space-status {
+    font-weight: bold;
+}
+
+.space-status.open {
+    color: #16834a;
+}
+
+.space-status.full {
+    color: #d43c3c;
+}
+
+.space-note {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   TIMINGS
+========================= */
+
+.timing-section {
+    background: #eaf2fc;
+}
+
+.timing-card {
+    background: white;
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid #3979bb;
+}
+
+.timing-card h3 {
+    color: #142b4a;
+}
+
+.timing-card h2 {
+    color: #24588e;
+    margin-top: 10px;
+}
+
+#todayStatus {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   RESTOCKING ALERTS
+========================= */
+
+.restock-item {
+    background: #fff6e5;
+    border-left: 5px solid #e4a23d;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 7px;
+}
+
+
+/* =========================
+   LIBRARIAN PANEL
+========================= */
+
+.admin-section {
+    background: #eef4fb;
+}
+
+.admin-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.admin-card h3 {
+    margin-bottom: 20px;
+    color: #142b4a;
+}
+
+#bookForm,
+#spaceForm {
+    display: grid;
+    gap: 15px;
+    max-width: 550px;
+}
+
+#bookForm input,
+#spaceForm input,
+#spaceForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+#spaceForm label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button {
+    background: #24588e;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #142b4a;
+}
+
+button:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+}
+
+#formMessage,
+#spaceMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #142b4a;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+footer h2 {
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        padding: 20px 4%;
+        gap: 10px;
+    }
+
+    .section {
+        margin: 20px 4%;
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+}
